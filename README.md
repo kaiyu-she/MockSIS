@@ -19,3 +19,19 @@ been curious about how they work internally, such as how different types of
 information is stored and the complex relation between them. This project will
 provide me a basic understanding of what makes an effective SIS.
 
+## User Stories
+
+- As a user, I want to be able to add a student to the system and specify their
+  name and student number
+- As a user, I want to be able to add a student to a course
+- As a user, I want to be able to retrieve a list of assignments from a
+  particular course
+- As a user, I want to be able to retrieve a list of all the students in a
+  course 
+- As a user, I want to be able to view the average grade of an assignment
+- As a user, I want to be able to add a course to the system and specify its
+  name
+- As a user, I want to be able to add a weighted bin to a course
+- As a user, I want to be able to add an assignment to a bin and specify its
+  name
+- As a user, I want to be able to add a grade of an assignment to a student

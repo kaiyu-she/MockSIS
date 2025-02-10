@@ -18,12 +18,12 @@ public class AssignmentGradeTest {
     @Test
     void testConstructor() {
         assertEquals(student, ag.getStudent());
-        assertEquals(9.0, ag.getGrade());
+        assertEquals(9.0, ag.getPoints());
     }
     
     @Test
-    void testGetRelativeGrade() {
-        assertEquals(9.0/10.0, ag.getRelativeGrade());
+    void testGetGrade() {
+        assertEquals(9.0/10.0, ag.getGrade());
     }
 
     @Test
@@ -33,17 +33,17 @@ public class AssignmentGradeTest {
 
     @Test
     void testGetPercentGradeRoundUp() {
-        ag.setGrade(4.35);
+        ag.setPoints(4.36);
         assertEquals(44, ag.getPercentGrade());
     }
 
     @Test
     void testGetPercentGradeRoundDown() {
-        ag.setGrade(5.64);
+        ag.setPoints(5.64);
         assertEquals(56, ag.getPercentGrade());
 
-        ag.setMaxGrade(9.0);
-        ag.setGrade(4.0);
+        ag.setMaxPoints(9.0);
+        ag.setPoints(4.0);
         assertEquals(44, ag.getPercentGrade());
     }
 
@@ -54,85 +54,86 @@ public class AssignmentGradeTest {
 
     @Test
     void testGetLetterGradeMax() {
-        ag.setGrade(13.0);
+        ag.setPoints(10.0);
         assertEquals("A", ag.getLetterGrade());
     }
 
     @Test
     void testGetLetterGradeMin() {
-        ag.setGrade(0.0);
+        ag.setPoints(0.0);
         assertEquals("F", ag.getLetterGrade());
     }
 
     @Test
     void testGetLetterGradeA() {
-        ag.setGrade(10.0);
+        ag.setPoints(10.0);
         assertEquals("A", ag.getLetterGrade());
 
-        ag.setGrade(9.2);
+        ag.setPoints(9.2);
         assertEquals("A", ag.getLetterGrade());
 
-        ag.setGrade(8.6);
+        ag.setPoints(8.6);
         assertEquals("A", ag.getLetterGrade());
     }
     
     @Test
     void testGetLetterGradeB() {
-        ag.setGrade(8.5);
+        ag.setPoints(8.5);
+        assertEquals(85, ag.getPercentGrade());
         assertEquals("B", ag.getLetterGrade());
 
-        ag.setGrade(8.0);
+        ag.setPoints(8.0);
         assertEquals("B", ag.getLetterGrade());
 
-        ag.setGrade(7.3);
+        ag.setPoints(7.3);
         assertEquals("B", ag.getLetterGrade());
     }
 
     @Test
     void testGetLetterGradeCPlus() {
-        ag.setGrade(7.2);
+        ag.setPoints(7.2);
         assertEquals("C+", ag.getLetterGrade());
 
-        ag.setGrade(6.9);
+        ag.setPoints(6.9);
         assertEquals("C+", ag.getLetterGrade());
 
-        ag.setGrade(6.7);
+        ag.setPoints(6.7);
         assertEquals("C+", ag.getLetterGrade());
     }
 
     @Test
     void testGetLetterGradeC() {
-        ag.setGrade(6.6);
+        ag.setPoints(6.6);
         assertEquals("C", ag.getLetterGrade());
 
-        ag.setGrade(6.3);
+        ag.setPoints(6.3);
         assertEquals("C", ag.getLetterGrade());
 
-        ag.setGrade(6.0);
+        ag.setPoints(6.0);
         assertEquals("C", ag.getLetterGrade());
     }
 
     @Test
     void testGetLetterGradeCMinus() {
-        ag.setGrade(5.9);
+        ag.setPoints(5.9);
         assertEquals("C-", ag.getLetterGrade());
 
-        ag.setGrade(5.5);
+        ag.setPoints(5.5);
         assertEquals("C-", ag.getLetterGrade());
 
-        ag.setGrade(5.0);
+        ag.setPoints(5.0);
         assertEquals("C-", ag.getLetterGrade());
     }
 
     @Test
     void testGetLetterGradeF() {
-        ag.setGrade(4.9);
+        ag.setPoints(4.9);
         assertEquals("F", ag.getLetterGrade());
 
-        ag.setGrade(3.0);
+        ag.setPoints(3.0);
         assertEquals("F", ag.getLetterGrade());
 
-        ag.setGrade(0.0);
+        ag.setPoints(0.0);
         assertEquals("F", ag.getLetterGrade());
     }
 }

@@ -23,6 +23,14 @@ public class AssignmentGrade {
         return 0.0; // TODO: stub
     }
 
+    public void setGrade(double grade) {
+        // TODO: stub
+    }
+
+    public void setMaxGrade(double grade) {
+        // TODO: stub
+    }
+
     /*
      * EFFECTS: returns the grade relative to the maximum grade attainable
      * calculated as: grade / maxGrade

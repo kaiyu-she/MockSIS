@@ -34,4 +34,4 @@ provide me a basic understanding of what makes an effective SIS.
 - As a user, I want to be able to add a weighted bin to a course
 - As a user, I want to be able to add an assignment to a bin and specify its
   name
-- As a user, I want to be able to add a grade of an assignment to a student
+- As a user, I want to be able to add a student's grade to an assignment

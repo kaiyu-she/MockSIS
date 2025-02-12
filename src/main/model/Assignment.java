@@ -1,5 +1,7 @@
 package model;
 
+import java.util.List;
+
 /*
  * Represents an assignment, with a name, maximum grade attainable, and weight.
  * Per-student grades are stored in this class
@@ -32,10 +34,15 @@ public class Assignment {
 
     /*
      * MODIFIES: this
-     * EFFECTS: adds a student's grade to this assignment
+     * EFFECTS: adds a student's grade to this assignment if the student
+     * doesn't already have one
      */
     public void addGrade(AssignmentGrade grade) {
         // TODO: stub
+    }
+
+    public List<AssignmentGrade> getGrades() {
+        return null;
     }
 
     /*
@@ -56,17 +63,16 @@ public class Assignment {
 
     /*
      * REQUIRES: student has a grade for this assignment
-     * EFFECTS: returns the grade attained by the given student
+     * EFFECTS: returns the grade object for the given student
      */
-    public double getStudentGrade(Student student) {
-        return 0.0; // TODO: stub
+    public AssignmentGrade getStudentGrade(Student student) {
+        return null; // TODO: stub
     }
 
     /*
-     * REQUIRES: student has a grade for this assignment
-     * EFFECTS: return the points attained by the given student
+     * EFFECTS: returns whether the student has a grade for this assignment or not
      */
-    public double getStudentPoints(Student student) {
-        return 0.0; // TODO: stub
+    public boolean hasStudentGrade(Student student) {
+        return false;
     }
 }

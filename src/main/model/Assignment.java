@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /*
@@ -9,6 +10,10 @@ import java.util.List;
  * percentage form (integer)
  */
 public class Assignment {
+    private String name;
+    private double maxAttainablePoints;
+    private double weight;
+    private List<AssignmentGrade> grades;
 
     /*
      * REQUIRES: maxPoints > 0.0 AND weight >= 0.0
@@ -17,19 +22,22 @@ public class Assignment {
      * EFFECTS: constructs an assignment 
      */
     public Assignment(String name, double maxAttainablePoints, double weight) {
-        // TODO: stub
+        this.name = name;
+        this.maxAttainablePoints = maxAttainablePoints;
+        this.weight = weight;
+        this.grades = new ArrayList<>();
     }
 
     public String getName() {
-        return ""; // TODO: stub
+        return name;
     }
 
     public double getMaxAttainablePoints() {
-        return 0.0; // TODO: stub
+        return maxAttainablePoints;
     }
 
     public double getWeight() {
-        return 0.0; // TODO: stub
+        return weight;
     }
 
     /*
@@ -37,12 +45,15 @@ public class Assignment {
      * EFFECTS: adds a student's grade to this assignment if the student
      * doesn't already have one
      */
-    public void addGrade(AssignmentGrade grade) {
-        // TODO: stub
+    public void addGrade(AssignmentGrade assignmentGrade) {
+        if (!hasStudentGrade(assignmentGrade.getStudent())) {
+            // new student grade, add to grades
+            grades.add(assignmentGrade);
+        }
     }
 
     public List<AssignmentGrade> getGrades() {
-        return null;
+        return grades;
     }
 
     /*
@@ -50,7 +61,13 @@ public class Assignment {
      * 0.0 is returned if there are no grades
      */
     public double getMaxGrade() {
-        return 0.0; // TODO: stub
+        double maxGrade = 0.0;
+        for (AssignmentGrade grade : grades) {
+            if (maxGrade < grade.getGrade()) {
+                maxGrade = grade.getGrade();
+            }
+        }
+        return maxGrade;
     }
 
     /*
@@ -58,7 +75,15 @@ public class Assignment {
      * 0.0 is returned if there are no grades
      */
     public double getAvgGrade() {
-        return 0.0; // TODO: stub
+        double averageGrade = 0.0;
+        if (!grades.isEmpty()) {
+            double total = 0.0;
+            for (AssignmentGrade grade : grades) {
+                total += grade.getGrade();
+            }
+            averageGrade = total / grades.size();
+        }
+        return averageGrade;
     }
 
     /*
@@ -66,13 +91,25 @@ public class Assignment {
      * EFFECTS: returns the grade object for the given student
      */
     public AssignmentGrade getStudentGrade(Student student) {
-        return null; // TODO: stub
+        for (AssignmentGrade grade : grades) {
+            if (grade.getStudent().equals(student)) {
+                return grade;
+            }
+        }
+        return null;
     }
 
     /*
      * EFFECTS: returns whether the student has a grade for this assignment or not
      */
     public boolean hasStudentGrade(Student student) {
+        // search for AssignmentGrade object with student
+        for (AssignmentGrade grade : grades) {
+            if (grade.getStudent().equals(student)) {
+                // found student, return
+                return true;
+            }
+        }
         return false;
     }
 }

@@ -14,9 +14,9 @@ public class AssignmentGrade {
      * maxGrade should be from the owner Assignment object
      * EFFECTS: constructs an assignment grade object with given student and grade
      */
-    public AssignmentGrade(Student student, double point, double maxPoints) {
+    public AssignmentGrade(Student student, double points, double maxPoints) {
         this.student = student;
-        this.points = point;
+        this.points = points;
         this.maxPoints = maxPoints;
     }
 
@@ -49,7 +49,7 @@ public class AssignmentGrade {
      * to the nearest percent
      */
     public int getPercentGrade() {
-        return (int)(points / maxPoints * 100 + 0.5);
+        return (int)(getGrade() * 100 + 0.5);
     }
 
     /*
@@ -66,13 +66,13 @@ public class AssignmentGrade {
         int percentGrade = getPercentGrade();
         if (percentGrade >= 86) {
             return "A";
-        } else if (percentGrade >= 73 && percentGrade <= 85) {
+        } else if (percentGrade >= 73) {
             return "B";
-        } else if (percentGrade >= 67 && percentGrade <= 72) {
+        } else if (percentGrade >= 67) {
             return "C+";
-        } else if (percentGrade >= 60 && percentGrade <= 66) {
+        } else if (percentGrade >= 60) {
             return "C";
-        } else if (percentGrade >= 50 && percentGrade <= 59) {
+        } else if (percentGrade >= 50) {
             return "C-";
         } else {
             return "F";

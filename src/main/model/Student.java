@@ -5,20 +5,23 @@ package model;
  * Grades are accessed through the SIS and Course classes
  */
 public class Student {
+    private String name;
+    private int id;
     
     /*
      * REQUIRES: name is not empty and student id is a positive integer
      * EFFECTS: contructs a student with given name and student id
      */
     public Student(String name, int id) {
-
+        this.name = name;
+        this.id = id;
     }
 
     public String getName() {
-        return null; // TODO: stub
+        return name;
     }
 
     public int getId() {
-        return 0; // TODO: stub
+        return id;
     }
 }

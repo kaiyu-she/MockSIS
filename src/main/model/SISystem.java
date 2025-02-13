@@ -6,19 +6,19 @@ import java.util.List;
  * Represents the system of this program
  * Stores the list of students, courses, and assignment grades
  */
-public class SIS {
+public class SISystem {
 
     /*
      * EFFECTS: Constructs the SIS with no courses and students
      */
-    public SIS() {
+    public SISystem() {
 
     }
 
     /*
-     * REQUIRES: student is not null
+     * REQUIRES: student is not null, hasn't been added to the SIS yet
      * MODIFIES: this
-     * EFFECTS: adds a student to the SIS, if they aren't in the system already
+     * EFFECTS: adds a student to the SIS
      */
     public void addStudent(Student student) {
         // TODO: stub
@@ -32,7 +32,7 @@ public class SIS {
     }
     
     /*
-    * REQUIRES: course is not null
+    * REQUIRES: course is not null, hasn't been added to the SIS yet
     * MODIFIES: this
     * EFFECTS: adds a course to this system
     */

@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /*
@@ -9,6 +10,9 @@ import java.util.List;
  * own weights which affects how much they contribute to the grade of the bin.
  */
 public class WeightedBin {
+    private String name;
+    private double weight;
+    private List<Assignment> assignments;
 
     /*
      * REQUIRES: name is neither null nor zero-length
@@ -17,15 +21,17 @@ public class WeightedBin {
      * contribute to the overall grade
      */
     public WeightedBin(String name, double weight) {
-        
+        this.name = name;
+        this.weight = weight;
+        this.assignments = new ArrayList<>();
     }
 
     public String getName() {
-        return ""; // TODO: stub
+        return name;
     }
 
     public double getWeight() {
-        return 0.0; // TODO: stub
+        return weight;
     }
 
     /*
@@ -34,14 +40,14 @@ public class WeightedBin {
      * EFFECTS: adds an assignment to this bin
      */
     public void addAssignment(Assignment assignment) {
-        // TODO: stub
+        assignments.add(assignment);
     }
 
     /*
      * EFFECTS: returns the list of assignments of this bin
      */
     public List<Assignment> getAssignments() {
-        return null; // TODO: stub
+        return assignments;
     }
 
     /*
@@ -49,22 +55,57 @@ public class WeightedBin {
      * If the given student has no assignments, then an empty list is returned
      */
     public List<Assignment> getStudentAssignments(Student student) {
-        return null; // TODO: stub
+        List<Assignment> studentAssignments = new ArrayList<>();
+        for (Assignment assignment : assignments) {
+            if (assignment.hasStudentGrade(student)) {
+                studentAssignments.add(assignment);
+            }
+        }
+
+        return studentAssignments;
     }
 
+    /*
+     * EFFECTS: returns whether the given student has grades for any assignment in this bin
+     */
+    public boolean hasStudentGrade(Student student) {
+        for (Assignment assignment : assignments) {
+            if (assignment.hasStudentGrade(student)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
     /*
      * EFFECTS: returns the weighted average grade of all assignments in this bin
      */
     public double getAverageGrade() {
-        return 0.0; // TODO: stub
+        double average = 0.0;
+        if (!assignments.isEmpty()) {
+            double total = 0.0;
+            double totalWeight = 0.0;
+            for (Assignment assignment : assignments) {
+                total += assignment.getWeight() * assignment.getAvgGrade();
+                totalWeight += assignment.getWeight();
+            }
+            average = total / totalWeight;
+        }
+        return average;
     }
 
     /*
+     * REQUIRES: given student has at least one graded assignment for this bin
      * EFFECTS: returns the bin grade for given student
-     * Only considers assignments which the student has a grade for when
-     * calculating the grade
+     * Only considers assignments which the student has a grade for when calculating the average
      */
-    public double getStudentGrade(Student Student) {
-        return 0.0; // TODO: stub
+    public double getStudentGrade(Student student) {
+        double total = 0.0;
+        double totalWeight = 0.0;
+        for (Assignment assignment : getStudentAssignments(student)) {
+            total += assignment.getWeight() * assignment.getStudentGrade(student).getGrade();
+            totalWeight += assignment.getWeight();
+        }
+        return total / totalWeight;
     }
 }

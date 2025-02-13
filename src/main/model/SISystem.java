@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /*
@@ -7,12 +8,15 @@ import java.util.List;
  * Stores the list of students, courses, and assignment grades
  */
 public class SISystem {
+    private List<Course> courses;
+    private List<Student> students;
 
     /*
      * EFFECTS: Constructs the SIS with no courses and students
      */
     public SISystem() {
-
+        courses = new ArrayList<>();
+        students = new ArrayList<>();
     }
 
     /*
@@ -21,14 +25,14 @@ public class SISystem {
      * EFFECTS: adds a student to the SIS
      */
     public void addStudent(Student student) {
-        // TODO: stub
+        students.add(student);
     }
 
     /*
      * EFFECTS: returns a list of all students in the SIS
      */
     public List<Student> getStudents() {
-        return null; // TODO: stub
+        return students;
     }
     
     /*
@@ -37,7 +41,7 @@ public class SISystem {
     * EFFECTS: adds a course to this system
     */
     public void addCourse(Course course) {
-        // TODO: stub
+        courses.add(course);
     }
     
     /*
@@ -45,7 +49,7 @@ public class SISystem {
     * If there are no courses, an empty list is returned
     */
     public List<Course> getCourses() {
-        return null; // TODO: stub
+        return courses;
     }
     
     /*
@@ -53,6 +57,12 @@ public class SISystem {
      * If the student is not enroled in any courses, an empty list is returned
      */
     public List<Course> getStudentCourses(Student student) {
-        return null; // TODO: stub
+        List<Course> studentCourses = new ArrayList<>();
+        for (Course course : courses) {
+            if (course.isStudentInCourse(student)) {
+                studentCourses.add(course);
+            }
+        }
+        return studentCourses;
     }
 }

@@ -15,8 +15,8 @@ public class SISystemTest {
     @BeforeEach
     void runBefore() {
         sis = new SISystem();
-        c1 = new Course("c1", 8);
-        c2 = new Course("c2", 12);
+        c1 = new Course("c1");
+        c2 = new Course("c2");
         s1 = new Student("s1", 1);
         s2 = new Student("s2", 2);
     }

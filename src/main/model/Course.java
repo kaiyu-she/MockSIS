@@ -5,26 +5,21 @@ import java.util.List;
 
 public class Course {
     private String name;
-    private int gradeLevel;
     private List<Student> students;
     private List<WeightedBin> bins;
 
     /*
+     * REQUIRES: name is neither null nor empty
      * Effects: contructs a course with given name and grade level
      */
-    public Course(String name, int gradeLevel) {
+    public Course(String name) {
         this.name = name;
-        this.gradeLevel = gradeLevel;
         this.students = new ArrayList<>();
         this.bins = new ArrayList<>();
     }
 
     public String getName() {
         return name;
-    }
-
-    public int getGradeLevel() {
-        return gradeLevel;
     }
 
     /*

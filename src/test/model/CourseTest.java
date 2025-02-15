@@ -27,7 +27,7 @@ public class CourseTest {
 
     @BeforeEach
     void runBefore() {
-        course = new Course("course", 10);
+        course = new Course("course");
         b1 = new WeightedBin("b1", 30.0);
         b2 = new WeightedBin("b2", 40.0);
         st1 = new Student("st1", 1);
@@ -69,7 +69,6 @@ public class CourseTest {
     @Test
     void testConstructor() {
         assertEquals("course", course.getName());
-        assertEquals(10, course.getGradeLevel());
         assertTrue(course.getStudents().isEmpty());
         assertFalse(course.isStudentInCourse(st1));
         assertTrue(course.getBins().isEmpty());

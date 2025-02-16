@@ -81,7 +81,12 @@ public class WeightedBin {
      * EFFECTS: returns whether an assignment with given name exists
      */
     public boolean hasAssignmentByName(String name) {
-        return false; // TODO: stub
+        for (Assignment assignment : assignments) {
+            if (assignment.getName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /*
@@ -89,7 +94,14 @@ public class WeightedBin {
      * EFFECTS: returns the assignment associated with the name
      */
     public Assignment getAssignmentByName(String name) {
-        return null; // TODO: stub
+        Assignment foundAssignment = null;
+        for (Assignment assignment : assignments) {
+            if (assignment.getName().equals(name)) {
+                foundAssignment = assignment;
+                break;
+            }
+        }
+        return foundAssignment;
     }
     
     /*

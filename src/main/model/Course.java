@@ -60,7 +60,22 @@ public class Course {
     public List<WeightedBin> getBins() {
         return bins;
     }
-
+    
+    /*
+    * EFFECTS: returns whether a bin with given name exists in course
+    */
+    public boolean hasBinByName(String name) {
+        return false; // TODO: stub
+    }
+    
+    /*
+     * REQUIRES: given name exists for some bin in this course
+     * EFFECTS: returns the bin with given name
+     */
+    public WeightedBin getBinByName(String binName) {
+        return null; // TODO: stub
+    }
+    
     /*
      * REQUIRES: given bin is in course
      * MODIFIES: this
@@ -70,9 +85,9 @@ public class Course {
     public void removeBin(WeightedBin bin) {
         bins.remove(bin);
     }
-
+    
     /*
-     * EFFECTS: calculates class average for all assignments
+    * EFFECTS: calculates class average for all assignments
      */
     public double getAvgGrade() {
         if (!bins.isEmpty()) {
@@ -93,7 +108,6 @@ public class Course {
     public int getAvgPercentGrade() {
         return (int)(getAvgGrade() * 100 + 0.5);
     }
-
 
     /*
      * REQUIRES: student is enrolled in this course

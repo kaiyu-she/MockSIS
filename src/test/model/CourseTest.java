@@ -74,6 +74,8 @@ public class CourseTest {
         assertTrue(course.getBins().isEmpty());
         assertEquals(0.0, course.getAvgGrade());
         assertEquals(0.0, course.getStudentGrade(st1));
+        assertFalse(course.hasBinByName("b1"));
+        assertNull(course.getBinByName("b1"));
     }
 
     @Test
@@ -112,6 +114,8 @@ public class CourseTest {
         course.addBin(b1);
         assertEquals(1, course.getBins().size());
         assertEquals(b1, course.getBins().get(0));
+        assertTrue(course.hasBinByName(b1.getName()));
+        assertEquals(b1, course.getBinByName(b1.getName()));
     }
 
     @Test
@@ -121,6 +125,10 @@ public class CourseTest {
         assertEquals(2, course.getBins().size());
         assertEquals(b1, course.getBins().get(0));
         assertEquals(b2, course.getBins().get(1));
+        assertTrue(course.hasBinByName(b1.getName()));
+        assertEquals(b1, course.getBinByName(b1.getName()));
+        assertTrue(course.hasBinByName(b2.getName()));
+        assertEquals(b2, course.getBinByName(b2.getName()));
     }
 
     @Test

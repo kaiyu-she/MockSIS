@@ -10,7 +10,7 @@ import java.util.List;
 public class SISystem {
     private List<Course> courses;
     private List<Student> students;
-
+    
     /*
      * EFFECTS: Constructs the SIS with no courses and students
      */
@@ -18,16 +18,16 @@ public class SISystem {
         courses = new ArrayList<>();
         students = new ArrayList<>();
     }
-
+    
     /*
-     * REQUIRES: student is not null, hasn't been added to the SIS yet
+     * REQUIRES: student is not null, has unique ID
      * MODIFIES: this
      * EFFECTS: adds a student to the SIS
      */
     public void addStudent(Student student) {
         students.add(student);
     }
-
+    
     /*
      * EFFECTS: returns a list of all students in the SIS
      */
@@ -36,20 +36,50 @@ public class SISystem {
     }
     
     /*
-    * REQUIRES: course is not null, hasn't been added to the SIS yet
-    * MODIFIES: this
-    * EFFECTS: adds a course to this system
-    */
+     * EFFECTS: returns whether a student in the system has the given ID
+     */
+    public boolean hasStudentID(int id) {
+        return false; // TODO: stub
+    }
+    
+    /*
+     * REQUIRES: given ID exists for some student in the system
+     * EFFECTS: returns the student object associated with the given ID
+     */
+    public Student getStudentbyID(int id) {
+        return null; // TODO: stub
+    }
+    
+    /*
+     * REQUIRES: course is not null, hasn't been added to the SIS yet
+     * MODIFIES: this
+     * EFFECTS: adds a course to this system
+     */
     public void addCourse(Course course) {
         courses.add(course);
     }
     
     /*
-    * EFFECTS: returns a list of all courses in the system
-    * If there are no courses, an empty list is returned
-    */
+     * EFFECTS: returns a list of all courses in the system
+     * If there are no courses, an empty list is returned
+     */
     public List<Course> getCourses() {
         return courses;
+    }
+    
+    /*
+     * EFFECTS: returns whether there exists a course in the system matching given name
+     */
+    public boolean hasCourseByName(String name) {
+        return false; // TODO: stub
+    }
+    
+    /*
+     * REQUIRES: given name exists for some course in the system
+     * EFFECTS: returns the course with the name
+     */
+    public Course getCourseByName(String name) {
+        return null; // TODO: stub
     }
     
     /*

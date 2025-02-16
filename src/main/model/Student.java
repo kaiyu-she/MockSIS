@@ -9,7 +9,7 @@ public class Student {
     private int id;
     
     /*
-     * REQUIRES: name is not empty and student id is a positive integer
+     * REQUIRES: name is neither empty nor blank and student id is a positive integer
      * EFFECTS: contructs a student with given name and student id
      */
     public Student(String name, int id) {

@@ -25,6 +25,10 @@ public class SISystemTest {
     void testConstructor() {
         assertTrue(sis.getStudents().isEmpty());
         assertTrue(sis.getCourses().isEmpty());
+        assertFalse(sis.hasStudentID(1));
+        assertFalse(sis.hasCourseByName("c1"));
+        assertNull(sis.getStudentbyID(1));
+        assertNull(sis.getCourseByName(""));
     }
     
     @Test
@@ -32,10 +36,15 @@ public class SISystemTest {
         sis.addCourse(c1);
         assertEquals(1, sis.getCourses().size());
         assertEquals(c1, sis.getCourses().get(0));
+        assertTrue(sis.hasCourseByName(c1.getName()));
+        assertEquals(c1, sis.getCourseByName(c1.getName()));
 
         sis.addCourse(c2);
         assertEquals(2, sis.getCourses().size());
         assertEquals(c2, sis.getCourses().get(1));
+        assertTrue(sis.hasCourseByName(c2.getName()));
+        assertEquals(c2, sis.getCourseByName(c2.getName()));
+
     }
     
     @Test
@@ -44,11 +53,15 @@ public class SISystemTest {
         assertEquals(1, sis.getStudents().size());
         assertEquals(s1, sis.getStudents().get(0));
         assertTrue(sis.getStudentCourses(s1).isEmpty());
+        assertTrue(sis.hasStudentID(s1.getId()));
+        assertEquals(s1, sis.getStudentbyID(s1.getId()));
 
         sis.addStudent(s2);
         assertEquals(2, sis.getStudents().size());
         assertEquals(s2, sis.getStudents().get(1));
         assertTrue(sis.getStudentCourses(s2).isEmpty());
+        assertTrue(sis.hasStudentID(s2.getId()));
+        assertEquals(s2, sis.getStudentbyID(s2.getId()));
     }
 
     @Test

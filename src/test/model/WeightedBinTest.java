@@ -51,7 +51,10 @@ public class WeightedBinTest {
         assertTrue(wb.getStudentAssignments(st3).isEmpty());
         
         assertFalse(wb.hasStudentGrade(st1));
-        assertEquals(0.0, wb.getAverageGrade());
+        assertEquals(0.0, wb.getAvgGrade());
+
+        assertFalse(wb.hasAssignmentByName("a1"));
+        assertNull(wb.getAssignmentByName("a1"));
     }
 
     @Test
@@ -60,6 +63,8 @@ public class WeightedBinTest {
         assertEquals(1, wb.getAssignments().size());
         assertEquals(as1, wb.getAssignments().get(0));
         assertTrue(wb.getStudentAssignments(st1).isEmpty());
+        assertTrue(wb.hasAssignmentByName(as1.getName()));
+        assertEquals(as1, wb.getAssignmentByName(as1.getName()));
     }
     
     @Test
@@ -67,10 +72,14 @@ public class WeightedBinTest {
         wb.addAssignment(as1);
         assertEquals(1, wb.getAssignments().size());
         assertEquals(as1, wb.getAssignments().get(0));
+        assertTrue(wb.hasAssignmentByName(as1.getName()));
+        assertEquals(as1, wb.getAssignmentByName(as1.getName()));
 
         wb.addAssignment(as2);
         assertEquals(2, wb.getAssignments().size());
         assertEquals(as2, wb.getAssignments().get(1));
+        assertTrue(wb.hasAssignmentByName(as2.getName()));
+        assertEquals(as2, wb.getAssignmentByName(as2.getName()));
 
         assertFalse(wb.hasStudentGrade(st2));
     }
@@ -85,7 +94,7 @@ public class WeightedBinTest {
         assertTrue(wb.hasStudentGrade(st1));
         assertEquals(as1, wb.getStudentAssignments(st1).get(0));
         assertEquals(st1ag1.getGrade(), wb.getStudentGrade(st1));
-        assertEquals(st1ag1.getGrade(), wb.getAverageGrade());
+        assertEquals(st1ag1.getGrade(), wb.getAvgGrade());
     }
 
     @Test
@@ -107,7 +116,7 @@ public class WeightedBinTest {
         assertEquals(st1ag2.getGrade(), wb.getStudentGrade(st1));
         assertEquals(st2ag2.getGrade(), wb.getStudentGrade(st2));
         assertEquals(st3ag2.getGrade(), wb.getStudentGrade(st3));
-        assertEquals((st1ag2.getGrade() + st2ag2.getGrade() + st3ag2.getGrade()) / 3, wb.getAverageGrade());
+        assertEquals((st1ag2.getGrade() + st2ag2.getGrade() + st3ag2.getGrade()) / 3, wb.getAvgGrade());
     }
 
     @Test
@@ -125,7 +134,7 @@ public class WeightedBinTest {
         double grade = (as1.getWeight() * st1ag1.getGrade() + as2.getWeight() * st1ag2.getGrade())
                        / (as1.getWeight() + as2.getWeight());
         assertEquals(grade, wb.getStudentGrade(st1));
-        assertEquals(grade, wb.getAverageGrade());
+        assertEquals(grade, wb.getAvgGrade());
     }
 
     @Test
@@ -158,6 +167,6 @@ public class WeightedBinTest {
         assertEquals(st1g, wb.getStudentGrade(st1));
         assertEquals(st2g, wb.getStudentGrade(st2));
         assertEquals(st3g, wb.getStudentGrade(st3));
-        assertEquals(average, wb.getAverageGrade());
+        assertEquals(average, wb.getAvgGrade());
     }
 }

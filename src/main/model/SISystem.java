@@ -39,7 +39,12 @@ public class SISystem {
      * EFFECTS: returns whether a student in the system has the given ID
      */
     public boolean hasStudentID(int id) {
-        return false; // TODO: stub
+        for (Student student : students) {
+            if (student.getId() == id) {
+                return true;
+            }
+        }
+        return false;
     }
     
     /*
@@ -47,7 +52,14 @@ public class SISystem {
      * EFFECTS: returns the student object associated with the given ID
      */
     public Student getStudentbyID(int id) {
-        return null; // TODO: stub
+        Student foundStudent = null;
+        for (Student student : students) {
+            if (student.getId() == id) {
+                foundStudent = student;
+                break;
+            }
+        }
+        return foundStudent;
     }
     
     /*
@@ -71,7 +83,12 @@ public class SISystem {
      * EFFECTS: returns whether there exists a course in the system matching given name
      */
     public boolean hasCourseByName(String name) {
-        return false; // TODO: stub
+        for (Course course : courses) {
+            if (course.getName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
     }
     
     /*
@@ -79,7 +96,14 @@ public class SISystem {
      * EFFECTS: returns the course with the name
      */
     public Course getCourseByName(String name) {
-        return null; // TODO: stub
+        Course foundCourse = null;
+        for (Course course : courses) {
+            if (course.getName().equals(name)) {
+                foundCourse = course;
+                break;
+            }
+        }
+        return foundCourse;
     }
     
     /*

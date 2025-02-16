@@ -76,11 +76,26 @@ public class WeightedBin {
         }
         return false;
     }
+
+    /*
+     * EFFECTS: returns whether an assignment with given name exists
+     */
+    public boolean hasAssignmentByName(String name) {
+        return false; // TODO: stub
+    }
+
+    /*
+     * REQUIRES: given name exists for some assignment in bin
+     * EFFECTS: returns the assignment associated with the name
+     */
+    public Assignment getAssignmentByName(String name) {
+        return null; // TODO: stub
+    }
     
     /*
      * EFFECTS: returns the weighted average grade of all assignments in this bin
      */
-    public double getAverageGrade() {
+    public double getAvgGrade() {
         double average = 0.0;
         if (!assignments.isEmpty()) {
             double total = 0.0;

@@ -34,10 +34,13 @@ public class AssignmentTest {
         assertEquals("test", assignment.getName());
         assertEquals(20.0, assignment.getMaxAttainablePoints());
         assertEquals(30.0, assignment.getWeight());
+        assertEquals(0.0, assignment.getAvgGrade());
+        assertNull(assignment.getStudentGrade(st1));
     }
 
     @Test
     void testAddGradeOne() {
+        assignment.addGrade(as1);
         assignment.addGrade(as1);
         assertEquals(1, assignment.getGrades().size());
         assertTrue(assignment.hasStudentGrade(st1));

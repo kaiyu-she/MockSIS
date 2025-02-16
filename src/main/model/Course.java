@@ -65,7 +65,12 @@ public class Course {
     * EFFECTS: returns whether a bin with given name exists in course
     */
     public boolean hasBinByName(String name) {
-        return false; // TODO: stub
+        for (WeightedBin bin : bins) {
+            if (bin.getName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
     }
     
     /*
@@ -73,7 +78,14 @@ public class Course {
      * EFFECTS: returns the bin with given name
      */
     public WeightedBin getBinByName(String binName) {
-        return null; // TODO: stub
+        WeightedBin foundBin = null;
+        for (WeightedBin bin : bins) {
+            if (bin.getName().equals(binName)) {
+                foundBin = bin;
+                break;
+            }
+        }
+        return foundBin;
     }
     
     /*

@@ -32,3 +32,7 @@ provide me a basic understanding of what makes an effective SIS.
 - As a user, I want to be able to add multiple assignments to a bin and specify
   their names
 - As a user, I want to be able to add multiple student grades to an assignment
+- As a user, I want to be given the option to save my SIS data to a file when
+  quitting the application
+- As a user, I want to be given the option to load my SIS data from a file when
+  the application starts

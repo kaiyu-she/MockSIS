@@ -32,6 +32,10 @@ public class AssignmentGrade {
         this.points = points;
     }
 
+    public double getMaxPoints() {
+        return maxPoints;
+    }
+
     public void setMaxPoints(double points) {
         this.maxPoints = points;
     }

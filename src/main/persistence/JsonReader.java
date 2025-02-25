@@ -19,14 +19,14 @@ public class JsonReader {
      * EFFECTS: returns a SISystem object contructed from the JSON file
      * throws IOException if an error occured when reading from the file
      */
-    public SISystem getSIS() throws IOException {
+    public SISystem read() throws IOException {
         return null; // TODO: stub
     }
 
     /*
      * EFFECTS: returns contents of file at given path as a string
      */
-    private String read(String path) throws IOException {
+    private String readFile(String path) throws IOException {
         return ""; // TODO: stub
     }
 

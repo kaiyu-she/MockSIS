@@ -3,11 +3,15 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /*
  * Represents the system of this program
  * Stores the list of students, courses, and assignment grades
  */
-public class SISystem {
+public class SISystem implements Writable {
     private List<Course> courses;
     private List<Student> students;
     
@@ -118,5 +122,10 @@ public class SISystem {
             }
         }
         return studentCourses;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        return null; // TODO: stub
     }
 }

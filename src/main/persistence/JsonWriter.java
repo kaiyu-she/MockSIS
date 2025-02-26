@@ -1,6 +1,11 @@
 package persistence;
 
 import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+
+import org.json.JSONObject;
+
+import java.io.File;
 
 import model.SISystem;
 
@@ -8,12 +13,15 @@ import model.SISystem;
  * Represents a writer to write a JSON representation of SISystem to a file
  */
 public class JsonWriter {
+    private static final int TABSIZE = 2;
+    private PrintWriter writer;
+    private String path;
 
     /*
      * EFFECTS: constructs a writer to write to given path
      */
     public JsonWriter(String path) {
-        // TODO: stub
+        this.path = path;
     }
 
     /*
@@ -22,7 +30,7 @@ public class JsonWriter {
      * throws FileNotFoundException if file at path can't be opened to write
      */
     public void open() throws FileNotFoundException {
-        // TODO: stub
+        writer = new PrintWriter(new File(path));
     }
 
     /*
@@ -30,7 +38,8 @@ public class JsonWriter {
      * EFFECTS: writes the state of given SISystem to the JSON file
      */
     public void write(SISystem sis) {
-        // TODO: stub
+        JSONObject json = sis.toJson();
+        writer.print(json.toString(TABSIZE));
     }
 
     /*
@@ -38,6 +47,6 @@ public class JsonWriter {
      * EFFECTS: closes the writer
      */
     public void close() {
-        // TODO: stub
+        writer.close();
     }
 }

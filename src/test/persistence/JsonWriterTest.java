@@ -59,9 +59,7 @@ public class JsonWriterTest extends JsonTest {
             sis.getCourseByName("math").getBinByName("unit 1").addAssignment(as);
             sis.addCourse(new Course("english"));
             JsonWriter writer = new JsonWriter(GENERAL_SIS);
-            writer.open();
-            writer.write(sis);
-            writer.close();
+            writer.writeSIS(sis);
 
             JsonReader reader = new JsonReader(GENERAL_SIS);
             SISystem readSis = reader.read();

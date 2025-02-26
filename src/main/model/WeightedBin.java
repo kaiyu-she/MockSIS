@@ -3,13 +3,18 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /*
  * Represents a bin which one or more assignments belong to, and itself belongs
  * to a course. A course has one or more bins
  * Each bin has a specified weight for calculating grades. Assignments have their
  * own weights which affects how much they contribute to the grade of the bin.
  */
-public class WeightedBin {
+public class WeightedBin implements Writable {
     private String name;
     private double weight;
     private List<Assignment> assignments;
@@ -134,5 +139,25 @@ public class WeightedBin {
             totalWeight += assignment.getWeight();
         }
         return total / totalWeight;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("weight", weight);
+        json.put("assignments", assignmentsToJson());
+        return json;
+    }
+
+    /*
+     * EFFECTS: returns assignments in this bin as a JSON array
+     */
+    private JSONArray assignmentsToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Assignment assignment : assignments) {
+            jsonArray.put(assignment.toJson());
+        }
+        return jsonArray;
     }
 }

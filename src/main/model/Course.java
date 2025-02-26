@@ -8,7 +8,7 @@ import org.json.JSONObject;
 
 import persistence.Writable;
 
-public class Course implements Writable {
+public class Course extends StudentGrade implements Writable {
     private String name;
     private List<Student> students;
     private List<WeightedBin> bins;
@@ -123,7 +123,7 @@ public class Course implements Writable {
      * EFFECTS: returns the class average as a percent
      */
     public int getAvgPercentGrade() {
-        return (int)(getAvgGrade() * 100 + 0.5);
+        return getPercentFromGrade(getAvgGrade());
     }
 
     /*
@@ -152,35 +152,16 @@ public class Course implements Writable {
      * EFFECTS: returns the given student's percent grade for this course
      */
     public int getStudentPercentGrade(Student student) {
-        return (int)(getStudentGrade(student) * 100 + 0.5);
+        return getPercentFromGrade(getStudentGrade(student));
     }
 
     /*
      * REQUIRES: student is enrolled in this course
      * EFFECTS: returns the given student's letter grade for this course
-     * The letter grades order follows BC's specification:
-     *  A   86 - 100
-     *  B   73 - 85
-     *  C+  67 - 72
-     *  C   60 - 66
-     *  C-  50 - 59
-     *  F   0  - 49
      */
     public String getStudentLetterGrade(Student student) {
         int percentGrade = getStudentPercentGrade(student);
-        if (percentGrade >= 86) {
-            return "A";
-        } else if (percentGrade >= 73) {
-            return "B";
-        } else if (percentGrade >= 67) {
-            return "C+";
-        } else if (percentGrade >= 60) {
-            return "C";
-        } else if (percentGrade >= 50) {
-            return "C-";
-        } else {
-            return "F";
-        }
+        return getLetterGradeFromPercent(percentGrade);
     }
 
     @Override

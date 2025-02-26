@@ -8,7 +8,7 @@ import persistence.Writable;
  * Represents a student's grade for an assignment. It is meant to be stored and
  * used by Assignment objects
  */
-public class AssignmentGrade implements Writable {
+public class AssignmentGrade extends StudentGrade implements Writable {
     private Student student;
     private double maxPoints;
     private double points;
@@ -57,34 +57,15 @@ public class AssignmentGrade implements Writable {
      * to the nearest percent
      */
     public int getPercentGrade() {
-        return (int)(getGrade() * 100 + 0.5);
+        return getPercentFromGrade(getGrade());
     }
 
     /*
-     * EFFECTS: returns the corresponding letter grade
-     * The letter grades order follows BC's specification:
-     *  A   86 - 100
-     *  B   73 - 85
-     *  C+  67 - 72
-     *  C   60 - 66
-     *  C-  50 - 59
-     *  F   0  - 49
+     * EFFECTS: returns the corresponding letter grade for this assignment
      */
     public String getLetterGrade() {
         int percentGrade = getPercentGrade();
-        if (percentGrade >= 86) {
-            return "A";
-        } else if (percentGrade >= 73) {
-            return "B";
-        } else if (percentGrade >= 67) {
-            return "C+";
-        } else if (percentGrade >= 60) {
-            return "C";
-        } else if (percentGrade >= 50) {
-            return "C-";
-        } else {
-            return "F";
-        }
+        return getLetterGradeFromPercent(percentGrade);
     }
 
     @Override

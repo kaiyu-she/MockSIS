@@ -1,5 +1,9 @@
 package ui;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -10,11 +14,16 @@ import model.Course;
 import model.SISystem;
 import model.Student;
 import model.WeightedBin;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 public class SISystemAppConsole {
+    private static final String JSON_STORE = "./data/sis.json";
     private SISystem sis;
     private Scanner input;
     private String commandPrompt = ">";
+    private JsonReader reader;
+    private JsonWriter writer;
 
     /*
      * EFFECTS: runs the SISystem console application
@@ -28,9 +37,42 @@ public class SISystemAppConsole {
      * EFFECTS: initializes SISystem and scanner objects
      */
     private void init() {
-        sis = new SISystem();
         input = new Scanner(System.in);
+        reader = new JsonReader(JSON_STORE);
+        writer = new JsonWriter(JSON_STORE);
+        userLoadSIS();
         input.useDelimiter("\r?\n|\r");
+    }
+
+    /*
+     * MODIFIES: this
+     * EFFECTS: load SIS from disk if exists and user chooses so, otherwise create new SIS
+     */
+    private void userLoadSIS() {
+        // TODO: stub
+    }
+
+    /*
+     * MODIFIES: this
+     * EFFECTS: saves SIS to disk if user chooses so
+     */
+    private void userSaveSIS() {
+        // TODO: stub
+    }
+
+    /*
+     * MODIFIES: this
+     * EFFECTS: loads SIS from disk
+     */
+    private void loadSIS() {
+        // TODO: stub
+    }
+
+    /*
+     * EFFECTS: saves SIS to disk
+     */
+    private void saveSIS() {
+        // TODO: stub
     }
 
     /*
@@ -46,6 +88,7 @@ public class SISystemAppConsole {
             displayMainMenu();
             command = input.next();
             if (command.equals("q")) {
+                userSaveSIS();
                 System.out.println("Exiting");
                 break;
             }
@@ -97,10 +140,19 @@ public class SISystemAppConsole {
     private String promptString(String prompt) {
         String result = "";
         do {
-            System.out.print("Enter the assignment's name: ");
+            System.out.print(prompt);
             result = input.next();
         } while (result.isEmpty() || result.isBlank());
         return result;
+    }
+
+    /*
+     * REQUIRES: prompt is neither empty nor blank
+     * EFFECTS: returns a user given boolean
+     * Expects "y"(true)/"n"(false) from user input
+     */
+    private boolean promptBoolean(String prompt) {
+        return false; // TODO: stub
     }
 
     /*
@@ -114,6 +166,8 @@ public class SISystemAppConsole {
         System.out.println("\tca -> add a course");
         System.out.println("\tcv -> view all courses");
         System.out.println("\tce -> edit a course");
+        System.out.println("\tpl -> load system from disk");
+        System.out.println("\tps -> save system to disk");
         System.out.println("\tq -> exit the program");
         System.out.print(commandPrompt);
     }
@@ -135,6 +189,10 @@ public class SISystemAppConsole {
             doSISystemViewCourses();
         } else if (command.equals("ce")) {
             doCourseSelection();
+        } else if (command.equals("pl")) {
+            loadSIS();
+        } else if (command.equals("ps")) {
+            saveSIS();
         } else {
             System.out.println("Invalid selection");
         }

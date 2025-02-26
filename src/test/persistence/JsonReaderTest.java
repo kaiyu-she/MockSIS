@@ -46,11 +46,12 @@ public class JsonReaderTest extends JsonTest {
             sis.addStudent(new Student("Francis", 1));
             sis.addStudent(new Student("John", 2));
             Course course = new Course("math");
+            course.addStudent(sis.getStudentbyID(1));
             WeightedBin bin = new WeightedBin("exam", 20.0);
             bin.addAssignment(new Assignment("midterm", 100.0, 30.0));
-            bin.getAssignmentByName("midterm").addGrade(new AssignmentGrade(sis.getStudentbyID(1), 80.0, 30.0));
+            bin.getAssignmentByName("midterm").addGrade(new AssignmentGrade(sis.getStudentbyID(1), 80.0, 100.0));
             course.addBin(bin);
-            sis.addCourse(null);
+            sis.addCourse(course);
 
             SISystem readSis = reader.read();
             checkSISystem(sis.getStudents(), sis.getCourses(), readSis);

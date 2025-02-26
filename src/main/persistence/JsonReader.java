@@ -1,18 +1,29 @@
 package persistence;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.stream.Stream;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
+import model.Assignment;
+import model.AssignmentGrade;
+import model.Course;
 import model.SISystem;
+import model.Student;
+import model.WeightedBin;
 
 public class JsonReader {
+    private String path;
 
     /*
      * EFFECTS: constructs a reader to read from given path
      */
     public JsonReader(String path) {
-        // TODO: stub
+        this.path = path;
     }
 
     /*
@@ -20,100 +31,105 @@ public class JsonReader {
      * throws IOException if an error occured when reading from the file
      */
     public SISystem read() throws IOException {
-        return null; // TODO: stub
+        JSONObject json = new JSONObject(readFile(path));
+        return parseSISystem(json);
     }
 
     /*
      * EFFECTS: returns contents of file at given path as a string
      */
     private String readFile(String path) throws IOException {
-        return ""; // TODO: stub
+        StringBuilder contentBuilder = new StringBuilder();
+        try (Stream<String> stream = Files.lines(Paths.get(path), StandardCharsets.UTF_8)) {
+            stream.forEach(s -> contentBuilder.append(s));
+        }
+        return contentBuilder.toString();
     }
 
     /*
      * EFFECTS: returns a SISystem object parsed from given JSONObject
      */
     private SISystem parseSISystem(JSONObject jsonObject) {
-        return null; // TODO: stub
+        SISystem sis = new SISystem();
+        addStudents(sis, jsonObject.getJSONArray("students"));
+        addCourses(sis, jsonObject.getJSONArray("courses"));
+        return sis;
     }
 
     /*
      * MODIFIES: sis
      * EFFECTS: adds parsed students from JSON object to given sis
      */
-    private void addStudents(SISystem sis, JSONObject jsonObject) {
-        // TODO: stub
+    private void addStudents(SISystem sis, JSONArray jsonArray) {
+        for (int i = 0; i < jsonArray.length(); i++) {
+            sis.addStudent(makeStudent(jsonArray.getJSONObject(i)));
+        }
     }
 
     /*
-     * MODIFIES: sis
-     * EFFECTS: parses single student from JSON object and adds to given sis
+     * EFFECTS: parses single student from JSON object
      */
-    private void addStudent(SISystem sis, JSONObject jsonObject) {
-        // TODO: stub   
+    private Student makeStudent(JSONObject jsonObject) {
+        return new Student(jsonObject.getString("name"), jsonObject.getInt("id"));
     }
 
     /*
      * MODIFIES: sis
      * EFFECTS: adds parsed courses from JSON object to given sis
      */
-    private void addCourses(SISystem sis, JSONObject jsonObject) {
-        // TODO: stub
+    private void addCourses(SISystem sis, JSONArray jsonArray) {
+        for (int i = 0; i < jsonArray.length(); i++) {
+            sis.addCourse(makeCourse(sis, jsonArray.getJSONObject(i)));
+        }
     }
 
     /*
-     * MODIFIES: sis
-     * EFFECTS: parses single course from JSON object and adds to given sis
+     * EFFECTS: parses single course from JSON object
      */
-    private void addCourse(SISystem sis, JSONObject jsonObject) {
-        // TODO: stub   
+    private Course makeCourse(SISystem sis, JSONObject jsonObject) {
+        Course course = new Course(jsonObject.getString("name"));
+        for (Object id : jsonObject.getJSONArray("studentIDs")) {
+            course.addStudent(sis.getStudentbyID((Integer)id));
+        }
+        for (Object bin : jsonObject.getJSONArray("bins")) {
+            course.addBin(makeBin(sis, (JSONObject)bin));
+        }
+        return course;
     }
 
     /*
-     * MODIFIES: sis
-     * EFFECTS: adds parsed bins from JSON object to given sis
+     * EFFECTS: parses single bin from JSON object
      */
-    private void addBins(SISystem sis, JSONObject jsonObject) {
-        // TODO: stub
+    private WeightedBin makeBin(SISystem sis, JSONObject jsonObject) {
+        WeightedBin bin = new WeightedBin(jsonObject.getString("name"), jsonObject.getDouble("weight"));
+        for (Object assignment : jsonObject.getJSONArray("assignments")) {
+            bin.addAssignment(makeAssignment(sis, (JSONObject)assignment));
+        }
+        return bin;
     }
 
     /*
-     * MODIFIES: sis
-     * EFFECTS: parses single bin from JSON object and adds to given sis
+     * EFFECTS: parses single assignment from JSON object
      */
-    private void addBin(SISystem sis, JSONObject jsonObject) {
-        // TODO: stub   
+    private Assignment makeAssignment(SISystem sis, JSONObject jsonObject) {
+        double maxPoints = jsonObject.getDouble("maxPoints");
+        Assignment assignment = new Assignment(
+                jsonObject.getString("name"),
+                maxPoints,
+                jsonObject.getDouble("weight"));
+        for (Object grade : jsonObject.getJSONArray("grades")) {
+            assignment.addGrade(makeGrade(sis, (JSONObject)grade, maxPoints));
+        }
+        return assignment;
     }
 
     /*
-     * MODIFIES: sis
-     * EFFECTS: adds parsed assginments from JSON object to given sis
+     * EFFECTS: parses single assignment grade from JSON object
      */
-    private void addAssignments(SISystem sis, JSONObject jsonObject) {
-        // TODO: stub
-    }
-
-    /*
-     * MODIFIES: sis
-     * EFFECTS: parses single assignment from JSON object and adds to given sis
-     */
-    private void addAssignment(SISystem sis, JSONObject jsonObject) {
-        // TODO: stub   
-    }
-
-    /*
-     * MODIFIES: sis
-     * EFFECTS: adds parsed assignment grades from JSON object to given sis
-     */
-    private void addAssignmentGrades(SISystem sis, JSONObject jsonObject) {
-        // TODO: stub
-    }
-
-    /*
-     * MODIFIES: sis
-     * EFFECTS: parses single assignment grade from JSON object and adds to given sis
-     */
-    private void addAssignmentGrade(SISystem sis, JSONObject jsonObject) {
-        // TODO: stub   
+    private AssignmentGrade makeGrade(SISystem sis, JSONObject jsonObject, double maxPoints) {
+        return new AssignmentGrade(
+                sis.getStudentbyID(jsonObject.getInt("studentID")),
+                jsonObject.getDouble("points"),
+                maxPoints);
     }
 }

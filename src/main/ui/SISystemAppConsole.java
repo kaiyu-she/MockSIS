@@ -49,7 +49,11 @@ public class SISystemAppConsole {
      * EFFECTS: load SIS from disk if exists and user chooses so, otherwise create new SIS
      */
     private void userLoadSIS() {
-        // TODO: stub
+        // preemptively instantiate new SIS. If persistence file does not load, a new object need not be created again
+        sis = new SISystem();
+        if (Files.exists(Paths.get(JSON_STORE)) && promptBoolean("Would you like to load the system from file? ")) {
+            loadSIS();
+        }
     }
 
     /*
@@ -57,7 +61,9 @@ public class SISystemAppConsole {
      * EFFECTS: saves SIS to disk if user chooses so
      */
     private void userSaveSIS() {
-        // TODO: stub
+        if (promptBoolean("Would you like to save the system to file? ")) {
+            saveSIS();
+        }
     }
 
     /*
@@ -65,14 +71,24 @@ public class SISystemAppConsole {
      * EFFECTS: loads SIS from disk
      */
     private void loadSIS() {
-        // TODO: stub
+        try {
+            sis = reader.read();
+            System.out.println("Loaded system from disk");
+        } catch (IOException e) {
+            System.out.println("Unable to read file");
+        }
     }
 
     /*
      * EFFECTS: saves SIS to disk
      */
     private void saveSIS() {
-        // TODO: stub
+        try {
+            writer.writeSIS(sis);
+            System.out.println("Saved system to disk");
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write file");
+        }
     }
 
     /*
@@ -152,7 +168,16 @@ public class SISystemAppConsole {
      * Expects "y"(true)/"n"(false) from user input
      */
     private boolean promptBoolean(String prompt) {
-        return false; // TODO: stub
+        String userInput = "";
+        do {
+            System.out.printf("%s(y/n): ", prompt);
+            userInput = input.next();
+        } while (!userInput.equals("y") && !userInput.equals("n"));
+        if (userInput.equals("y")) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /*

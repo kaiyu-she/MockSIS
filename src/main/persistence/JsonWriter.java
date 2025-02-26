@@ -55,6 +55,8 @@ public class JsonWriter {
      * EFFECTS: writes the state of given SISystem to file. Handles open() and close()
      */
     public void writeSIS(SISystem sis) throws FileNotFoundException {
-        // TODO: stub
+        open();
+        write(sis);
+        close();
     }
 }

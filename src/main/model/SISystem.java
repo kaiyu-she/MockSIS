@@ -3,6 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import persistence.Writable;
@@ -126,6 +127,31 @@ public class SISystem implements Writable {
 
     @Override
     public JSONObject toJson() {
-        return null; // TODO: stub
+        JSONObject json = new JSONObject();
+        json.put("students", studentsToJson());
+        json.put("courses", coursesToJson());
+        return json;
+    }
+    
+    /*
+     * EFFECTS: returns students in this SISystem as a JSON array
+     */
+    private JSONArray studentsToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Student student : students) {
+            jsonArray.put(student.toJson());
+        }
+        return jsonArray;
+    }
+
+    /*
+     * EFFECTS: returns courses in this SISystem as a JSON array
+     */
+    private JSONArray coursesToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Course course : courses) {
+            jsonArray.put(course.toJson());
+        }
+        return jsonArray;
     }
 }

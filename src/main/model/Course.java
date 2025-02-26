@@ -3,7 +3,12 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Course {
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class Course implements Writable {
     private String name;
     private List<Student> students;
     private List<WeightedBin> bins;
@@ -176,5 +181,36 @@ public class Course {
         } else {
             return "F";
         }
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("studentIDs", studentIDsToJson());
+        json.put("bins", binsToJson());
+        return json;
+    }
+
+    /*
+     * EFFECTS: returns student IDs in this Course as a JSON array
+     */
+    private JSONArray studentIDsToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (Student student : students) {
+            jsonArray.put(student.getId());
+        }
+        return jsonArray;
+    }
+
+    /*
+     * EFFECTS: returns bins in this Course as a JSON array
+     */
+    private JSONArray binsToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (WeightedBin bin : bins) {
+            jsonArray.put(bin.toJson());
+        }
+        return jsonArray;
     }
 }

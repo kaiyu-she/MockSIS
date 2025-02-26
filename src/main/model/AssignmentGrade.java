@@ -1,10 +1,14 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /*
  * Represents a student's grade for an assignment. It is meant to be stored and
  * used by Assignment objects
  */
-public class AssignmentGrade {
+public class AssignmentGrade implements Writable {
     private Student student;
     private double maxPoints;
     private double points;
@@ -81,5 +85,13 @@ public class AssignmentGrade {
         } else {
             return "F";
         }
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("studentID", student.getId());
+        jsonObject.put("points", points);
+        return jsonObject;
     }
 }

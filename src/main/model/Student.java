@@ -1,10 +1,14 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /* 
  * Represents a student in a system
  * Grades are accessed through the SIS and Course classes
  */
-public class Student {
+public class Student implements Writable {
     private String name;
     private int id;
     
@@ -23,5 +27,13 @@ public class Student {
 
     public int getId() {
         return id;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("id", id);
+        return json;
     }
 }

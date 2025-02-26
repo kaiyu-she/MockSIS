@@ -505,9 +505,9 @@ public class SISystemAppConsole {
      * EFFECTS: adds an assignment to bin by user input
      */
     private void doBinAddAssignment(WeightedBin bin) {
-        double weight = promptDoubleNonNegative("Enter the assignment's name: ");
-        double maxAttainablePoints = promptDoublePositive("Enter the assignment's max points: ");
         String name = promptString("Enter the assignment's name: ");
+        double maxAttainablePoints = promptDoublePositive("Enter the assignment's max points: ");
+        double weight = promptDoubleNonNegative("Enter the assignment's weight: ");
         if (bin.hasAssignmentByName(name)) {
             System.out.println("Bin already has an assignment with same name");
             return;
@@ -538,7 +538,7 @@ public class SISystemAppConsole {
         doBinViewAssignments(bin);
         String name = "";
         do {
-            System.out.print("Select name from above: ");
+            System.out.print("Select assignment name from above: ");
             name = input.next();
         } while (!bin.hasAssignmentByName(name));
         return bin.getAssignmentByName(name);
@@ -562,7 +562,7 @@ public class SISystemAppConsole {
         Student student = chooseStudent(notYetGraded);
         double points = -1.0;
         do {
-            System.out.print("Enter student's grade: ");
+            System.out.printf("Enter student's earned points (out of %f): ", assignment.getMaxAttainablePoints());
             try {
                 points = Double.parseDouble(input.next());
             } catch (NumberFormatException e) {

@@ -1,0 +1,36 @@
+{
+  "courses": [
+    {
+      "bins": [{
+        "assignments": [{
+          "maxPoints": 20,
+          "name": "test",
+          "weight": 50,
+          "grades": [{
+            "studentID": 1,
+            "points": 15
+          }]
+        }],
+        "name": "unit 1",
+        "weight": 10
+      }],
+      "name": "math",
+      "studentIDs": []
+    },
+    {
+      "bins": [],
+      "name": "english",
+      "studentIDs": []
+    }
+  ],
+  "students": [
+    {
+      "name": "John",
+      "id": 1
+    },
+    {
+      "name": "Ada",
+      "id": 2
+    }
+  ]
+}

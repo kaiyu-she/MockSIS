@@ -1,0 +1,39 @@
+{
+  "students": [
+    {
+      "name": "Francis",
+      "id": 1
+    },
+    {
+      "name": "John",
+      "id": 2
+    }
+  ],
+  "courses": [
+    {
+      "name": "math",
+      "studentIDs": [
+        1
+      ],
+      "bins": [
+        {
+          "name": "exam",
+          "weight": 20.0,
+          "assignments": [
+            {
+              "name": "midterm",
+              "maxPoints": 100.0,
+              "weight": 30.0,
+              "grades": [
+                {
+                  "studentID": 1,
+                  "points": 80.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -3,13 +3,18 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /*
  * Represents an assignment, with a name, maximum grade attainable, and weight.
  * Per-student grades are stored in this class
  * In this system, grades are out of 1.0 (maximum points achieved) or 100 in
  * percentage form (integer)
  */
-public class Assignment {
+public class Assignment implements Writable {
     private String name;
     private double maxAttainablePoints;
     private double weight;
@@ -111,5 +116,26 @@ public class Assignment {
             }
         }
         return false;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("maxPoints", maxAttainablePoints);
+        json.put("weight", weight);
+        json.put("grades", gradesToJson());
+        return json;
+    }
+
+    /*
+     * EFFECTS: returns grades in this Assignment as a JSON array
+     */
+    private JSONArray gradesToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (AssignmentGrade grade : grades) {
+            jsonArray.put(grade.toJson());
+        }
+        return jsonArray;
     }
 }

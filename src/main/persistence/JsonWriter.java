@@ -49,4 +49,12 @@ public class JsonWriter {
     public void close() {
         writer.close();
     }
+
+    /*
+     * MODIFIES: this
+     * EFFECTS: writes the state of given SISystem to file. Handles open() and close()
+     */
+    public void writeSIS(SISystem sis) throws FileNotFoundException {
+        // TODO: stub
+    }
 }

@@ -51,6 +51,8 @@ public class JsonWriterTest extends JsonTest {
             sis.addStudent(new Student("John", 1));
             sis.addStudent(new Student("Ada", 2));
             sis.addCourse(new Course("math"));
+            sis.getCourseByName("math").addStudent(sis.getStudentbyID(1));
+            sis.getCourseByName("math").addStudent(sis.getStudentbyID(2));
             sis.getCourseByName("math").addBin(new WeightedBin("unit 1", 10.0));
             Assignment as = new Assignment("test", 20.0, 50.0);
             as.addGrade(new AssignmentGrade(sis.getStudentbyID(1), 15.0, as.getMaxAttainablePoints()));

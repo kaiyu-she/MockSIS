@@ -15,7 +15,10 @@
         "weight": 10
       }],
       "name": "math",
-      "studentIDs": []
+      "studentIDs": [
+        1,
+        2
+      ]
     },
     {
       "bins": [],

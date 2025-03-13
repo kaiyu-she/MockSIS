@@ -40,8 +40,12 @@ public class JsonReader {
      */
     private String readFile(String path) throws IOException {
         StringBuilder contentBuilder = new StringBuilder();
-        try (Stream<String> stream = Files.lines(Paths.get(path), StandardCharsets.UTF_8)) {
-            stream.forEach(s -> contentBuilder.append(s));
+        try {
+            try (Stream<String> stream = Files.lines(Paths.get(path), StandardCharsets.UTF_8)) {
+                stream.forEach(s -> contentBuilder.append(s));
+            }
+        } catch (IOException e) {
+            throw new IOException("Unable to read save file");
         }
         return contentBuilder.toString();
     }

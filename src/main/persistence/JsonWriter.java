@@ -30,7 +30,11 @@ public class JsonWriter {
      * throws FileNotFoundException if file at path can't be opened to write
      */
     public void open() throws FileNotFoundException {
-        writer = new PrintWriter(new File(path));
+        try {
+            writer = new PrintWriter(new File(path));
+        } catch (FileNotFoundException e) {
+            throw new FileNotFoundException("Unable to open save file");
+        }
     }
 
     /*

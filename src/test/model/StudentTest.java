@@ -17,5 +17,6 @@ public class StudentTest {
     void testConstructor() {
         assertEquals("Joe", student.getName());
         assertEquals(132, student.getId());
+        assertEquals("Joe", student.toString());
     }
 }

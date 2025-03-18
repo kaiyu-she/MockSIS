@@ -194,4 +194,9 @@ public class Course extends StudentGrade implements Writable {
         }
         return jsonArray;
     }
+
+    @Override
+    public String toString() {
+        return name;
+    }
 }

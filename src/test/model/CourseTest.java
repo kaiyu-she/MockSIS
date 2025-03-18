@@ -69,6 +69,7 @@ public class CourseTest {
     @Test
     void testConstructor() {
         assertEquals("course", course.getName());
+        assertEquals("course", course.toString());
         assertTrue(course.getStudents().isEmpty());
         assertFalse(course.isStudentInCourse(st1));
         assertTrue(course.getBins().isEmpty());

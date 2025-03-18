@@ -36,4 +36,9 @@ public class Student implements Writable {
         json.put("id", id);
         return json;
     }
+
+    @Override
+    public String toString() {
+        return name;
+    }
 }

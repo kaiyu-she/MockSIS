@@ -160,4 +160,9 @@ public class WeightedBin implements Writable {
         }
         return jsonArray;
     }
+
+    @Override
+    public String toString() {
+        return name;
+    }
 }

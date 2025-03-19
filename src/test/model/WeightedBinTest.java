@@ -44,6 +44,7 @@ public class WeightedBinTest {
     @Test
     void testConstructor() {
         assertEquals("unit 1", wb.getName());
+        assertEquals("unit 1", wb.toString());
         assertEquals(10.0, wb.getWeight());
         assertEquals(0, wb.getAssignments().size());
         assertTrue(wb.getStudentAssignments(st1).isEmpty());

@@ -13,7 +13,6 @@ public class AssignmentTest {
     private Student st3;
     private AssignmentGrade as1;
     private AssignmentGrade as2;
-    private AssignmentGrade as3;
 
     private double initMaxPoints = 20.0;
 
@@ -26,12 +25,12 @@ public class AssignmentTest {
         st3 = new Student("Bob", 3);
         as1 = new AssignmentGrade(st1, initMaxPoints - 1.0, initMaxPoints);
         as2 = new AssignmentGrade(st2, initMaxPoints - 3.0, initMaxPoints);
-        as3 = new AssignmentGrade(st3, initMaxPoints / 2.0, initMaxPoints);
     }
 
     @Test
     void testConstructor() {
         assertEquals("test", assignment.getName());
+        assertEquals("test", assignment.toString());
         assertEquals(20.0, assignment.getMaxAttainablePoints());
         assertEquals(30.0, assignment.getWeight());
         assertEquals(0.0, assignment.getAvgGrade());

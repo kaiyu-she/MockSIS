@@ -19,7 +19,7 @@ public class JsonReaderTest extends JsonTest {
     void testReaderNonExistentFile() {
         JsonReader reader = new JsonReader("./data/nofile");
         try {
-            SISystem sis = reader.read();
+            reader.read();
             fail("IOException expected (no exist file).");
         } catch (IOException e) {
             // passed

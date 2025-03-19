@@ -36,3 +36,18 @@ provide me a basic understanding of what makes an effective SIS.
   quitting the application
 - As a user, I want to be given the option to load my SIS data from a file when
   the application starts
+
+# Instructions for End User
+
+- You can generate the first required action related to the user story "adding
+  multiple students to the system" by going to the "Students" tab and clicking
+  "Add student".
+- You can generate the second required action related to the user story "adding
+  multiple courses to the system" by going to the "Courses" tab and clicking
+  "Add course".
+- You can locate my visual component by going to a course-specific page through
+  "Edit course" and scroll down to just below the students table.
+- You can save the state of my application by selecting File -> Save in the menu
+  bar at the top
+- You can reload the state of my application by selecting File -> Open in the
+  menu bar at the top

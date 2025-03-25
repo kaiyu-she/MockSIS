@@ -20,10 +20,10 @@ public class AssignmentGradeTest {
         assertEquals(student, ag.getStudent());
         assertEquals(9.0, ag.getPoints());
     }
-    
+
     @Test
     void testGetGrade() {
-        assertEquals(9.0/10.0, ag.getGrade());
+        assertEquals(9.0 / 10.0, ag.getGrade());
     }
 
     @Test
@@ -75,7 +75,7 @@ public class AssignmentGradeTest {
         ag.setPoints(8.6);
         assertEquals("A", ag.getLetterGrade());
     }
-    
+
     @Test
     void testGetLetterGradeB() {
         ag.setPoints(8.5);

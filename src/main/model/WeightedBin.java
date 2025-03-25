@@ -46,6 +46,9 @@ public class WeightedBin implements Writable {
      */
     public void addAssignment(Assignment assignment) {
         assignments.add(assignment);
+        EventLog.getInstance().logEvent(
+                new Event(String.format("Added assignment %s (total points %.2f weight %.2f) to bin %s",
+                        assignment.getName(), assignment.getMaxAttainablePoints(), assignment.getWeight(), name)));
     }
 
     /*

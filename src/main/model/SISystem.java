@@ -31,6 +31,8 @@ public class SISystem implements Writable {
      */
     public void addStudent(Student student) {
         students.add(student);
+        EventLog.getInstance().logEvent(
+                new Event(String.format("Added student %s (%d) to system", student.getName(), student.getId())));
     }
     
     /*
@@ -74,6 +76,7 @@ public class SISystem implements Writable {
      */
     public void addCourse(Course course) {
         courses.add(course);
+        EventLog.getInstance().logEvent(new Event(String.format("Added course %s to system", course.getName())));
     }
     
     /*

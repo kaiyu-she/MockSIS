@@ -21,6 +21,8 @@ import javax.swing.JTabbedPane;
 import javax.swing.KeyStroke;
 import javax.swing.WindowConstants;
 
+import model.EventLog;
+import model.Event;
 import model.SISystem;
 import persistence.JsonReader;
 import persistence.JsonWriter;
@@ -241,6 +243,12 @@ public class SISystemAppUI extends JFrame {
         public void windowClosing(WindowEvent evt) {
             saveSisWithUserPrompt();
             dispose();
+
+            // print out log
+            for (Event event : EventLog.getInstance()) {
+                System.out.println(event);
+            }
+
             System.exit(0);
         }
     }

@@ -34,6 +34,9 @@ public class Course extends StudentGrade implements Writable {
     public void addStudent(Student student) {
         if (!students.contains(student)) {
             students.add(student);
+            EventLog.getInstance().logEvent(
+                    new Event(String.format("Added student %s (%d) to course %s",
+                            student.getName(), student.getId(), name)));
         }
     }
 
@@ -57,6 +60,9 @@ public class Course extends StudentGrade implements Writable {
      */
     public void addBin(WeightedBin bin) {
         bins.add(bin);
+        EventLog.getInstance().logEvent(
+                new Event(String.format("Added bin %s (weight %.2f) to course %s",
+                        bin.getName(), bin.getWeight(), name)));
     }
 
     /*

@@ -54,6 +54,9 @@ public class Assignment implements Writable {
         if (!hasStudentGrade(assignmentGrade.getStudent())) {
             // new student grade, add to grades
             grades.add(assignmentGrade);
+            EventLog.getInstance().logEvent(
+                    new Event(String.format("Added grade (student %s, points %.2f) to assignment %s",
+                            assignmentGrade.getStudent().getName(), assignmentGrade.getPoints(), name)));
         }
     }
 

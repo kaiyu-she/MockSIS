@@ -51,3 +51,22 @@ provide me a basic understanding of what makes an effective SIS.
   bar at the top
 - You can reload the state of my application by selecting File -> Open in the
   menu bar at the top
+
+# Phase 4: Task 2
+
+```
+Mon Mar 24 22:12:52 PDT 2025
+Added student john (1) to system
+Mon Mar 24 22:13:04 PDT 2025
+Added student kors (2) to system
+Mon Mar 24 22:13:10 PDT 2025
+Added course math to system
+Mon Mar 24 22:13:17 PDT 2025
+Added student john (1) to course math
+Mon Mar 24 22:13:32 PDT 2025
+Added bin tests (weight 50.00) to course math
+Mon Mar 24 22:14:03 PDT 2025
+Added assignment test1 (total points 20.00 weight 50.00) to bin tests
+Mon Mar 24 22:14:14 PDT 2025
+Added grade (student john, points 17.00) to assignment test1
+```

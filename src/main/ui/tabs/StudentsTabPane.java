@@ -19,15 +19,25 @@ import javax.swing.SpinnerNumberModel;
 import model.Student;
 import ui.SISystemAppUI;
 
+/*
+ * Class for the students pane
+ */
 public class StudentsTabPane extends TabPane {
     private static final String ADD_STUDENT = "Add student";
     private static final String[] COLNAMES = { "Name", "ID" };
 
+    /*
+     * EFFECTS: creates the pane
+     */
     public StudentsTabPane(SISystemAppUI controller) {
         super(controller);
         placeComponents();
     }
 
+    /*
+     * MODIFIES: this
+     * EFFECTS: places all components
+     */
     private void placeComponents() {
         resetPane();
         setLayout(new GridLayout(3, 1));
@@ -36,11 +46,19 @@ public class StudentsTabPane extends TabPane {
         placeAddStudentButton();
     }
 
+    /*
+     * MODIFIES: this
+     * EFFECTS: places header text in pane
+     */
     private void placeHeaderText() {
         JLabel headerText = new JLabel("Student information:", JLabel.CENTER);
         add(headerText);
     }
 
+    /*
+     * MODIFIES: this
+     * EFFECTS: places students table in pane
+     */
     private void placeTable() {
         JTable table = new NoEditTable(getTableRows(), COLNAMES);
         table.setFillsViewportHeight(true);
@@ -48,6 +66,9 @@ public class StudentsTabPane extends TabPane {
         add(studentsTablePane);
     }
 
+    /*
+     * EFFECTS: returns rows for the table
+     */
     private String[][] getTableRows() {
         List<Student> students = controller.getSIS().getStudents();
         String[][] rows = new String[students.size()][2];
@@ -59,6 +80,10 @@ public class StudentsTabPane extends TabPane {
         return rows;
     }
 
+    /*
+     * MODIFIES: this
+     * EFFECTS: places the add student button
+     */
     private void placeAddStudentButton() {
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new FlowLayout());
@@ -75,6 +100,10 @@ public class StudentsTabPane extends TabPane {
         add(buttonPanel);
     }
 
+    /*
+     * MODIFIES: SISystemAppUI.sis
+     * EFFECTS: adds a new student by user input through popup dialog
+     */
     private void addStudentDialog() {
         JTextField nameField = new JTextField(10);
         SpinnerNumberModel idSpinner = new SpinnerNumberModel(1, 1, 10000, 1);
@@ -91,6 +120,10 @@ public class StudentsTabPane extends TabPane {
         }
     }
 
+    /*
+     * MODIFIES: SISystemAppUI.sis
+     * EFFECTS: adds a new student
+     */
     private void addStudent(String name, int id) {
         if (isStringNotFilled(name)) {
             JOptionPane.showMessageDialog(null, "Error: empty fields", "Input Error", JOptionPane.ERROR_MESSAGE);
@@ -104,7 +137,7 @@ public class StudentsTabPane extends TabPane {
         controller.getSIS().addStudent(new Student(name, id));
         reload();
     }
-    
+
     @Override
     public void reload() {
         placeComponents();

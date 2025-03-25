@@ -425,7 +425,7 @@ public class EditCourseTabPane extends TabPane {
         int result = JOptionPane.showConfirmDialog(null, dialogPanel, "Add grade", JOptionPane.OK_CANCEL_OPTION);
         if (result == JOptionPane.OK_OPTION) {
             addGrade((Assignment) assignmentsComboBox.getSelectedItem(),
-            (Student) studentsComboBox.getSelectedItem(),
+                    (Student) studentsComboBox.getSelectedItem(),
                     pointsSpinner.getNumber().doubleValue());
         }
     }

@@ -1,4 +1,4 @@
-# CPSC-210 Personal Project
+# Mock SIS Project
 
 ## Proposal
 
